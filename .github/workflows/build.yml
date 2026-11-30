@@ -21,9 +21,9 @@ jobs:
         shell: bash
         run: |
           if [ "${{ runner.os }}" = "macOS" ]; then
-            cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
+            cmake -S BassChef -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
           else
-            cmake -S . -B build
+            cmake -S BassChef -B build
           fi
       - name: Build
         run: cmake --build build --config Release --parallel 4
